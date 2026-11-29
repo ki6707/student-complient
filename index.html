@@ -4,297 +4,112 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>St. Xavier's Grievance Register</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --navy:#1B2A4A;
-    --navy-dark:#101a30;
-    --paper:#F5F0E4;
-    --card:#FFFDF8;
-    --gold:#B8863C;
-    --gold-light:#e8d4ab;
-    --maroon:#7A2E2E;
-    --forest:#2F5233;
-    --amber:#95661F;
-    --ink:#20242f;
-    --ink-soft:#5b5f6b;
-    --line:#e2dac6;
-  }
-  *{box-sizing:border-box;}
-  body{margin:0;padding:0;}
-  html,body{
-    background:var(--paper);
-    color:var(--ink);
-    font-family:'Inter',sans-serif;
-    min-height:100vh;
-  }
-  .mono{font-family:'IBM Plex Mono',monospace;}
-  .serif{font-family:'Playfair Display',serif;}
+:root{--navy:#1B2A4A;--navy-d:#101a30;--paper:#F5F0E4;--card:#FFFDF8;--gold:#B8863C;--gold-l:#e8d4ab;--maroon:#7A2E2E;--forest:#2F5233;--amber:#95661F;--ink:#20242f;--soft:#5b5f6b;--line:#e2dac6;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;min-height:100vh}
+.serif{font-family:'Playfair Display',serif}
+.hidden{display:none!important}
+.crest{width:60px;height:60px;border-radius:50%;background:var(--navy);border:3px solid var(--gold);color:var(--gold-l);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:800;font-size:21px;margin:0 auto 12px}
 
-  /* ---------- Login screen ---------- */
-  #loginScreen{
-    min-height:100vh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:32px 16px;
-    background:
-      radial-gradient(circle at 20% 20%, rgba(184,134,60,0.08), transparent 40%),
-      radial-gradient(circle at 80% 80%, rgba(27,42,74,0.06), transparent 40%),
-      var(--paper);
-  }
-  .login-card{
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:6px;
-    max-width:640px;
-    width:100%;
-    padding:40px 36px 32px;
-    box-shadow:0 18px 40px -20px rgba(16,26,48,0.35);
-    position:relative;
-  }
-  .crest{
-    width:64px;height:64px;border-radius:50%;
-    background:var(--navy);
-    border:3px solid var(--gold);
-    color:var(--gold-light);
-    display:flex;align-items:center;justify-content:center;
-    font-family:'Playfair Display',serif;font-weight:800;font-size:22px;
-    margin:0 auto 14px;
-  }
-  .login-card h1{
-    text-align:center;font-size:26px;margin:0 0 2px;color:var(--navy);
-  }
-  .login-card .subtitle{
-    text-align:center;color:var(--ink-soft);font-size:13px;
-    letter-spacing:.06em;text-transform:uppercase;margin-bottom:28px;
-  }
-  .role-grid{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px;
-  }
-  .role-btn{
-    border:1px solid var(--line);
-    background:#fff;
-    border-radius:6px;
-    padding:14px 6px 10px;
-    text-align:center;
-    cursor:pointer;
-    font-family:'Inter',sans-serif;
-    font-size:12.5px;
-    font-weight:600;
-    color:var(--ink-soft);
-    transition:.15s;
-  }
-  .role-btn .icon{display:block;font-size:22px;margin-bottom:6px;}
-  .role-btn:hover{border-color:var(--gold);color:var(--navy);}
-  .role-btn.active{
-    background:var(--navy);color:#fff;border-color:var(--navy);
-  }
-  .role-btn.active .icon{filter:none;}
-  #loginFields{min-height:96px;}
-  .field-row{margin-bottom:14px;}
-  label{
-    display:block;font-size:12px;font-weight:600;text-transform:uppercase;
-    letter-spacing:.05em;color:var(--ink-soft);margin-bottom:6px;
-  }
-  select, input[type=text], textarea{
-    width:100%;padding:10px 12px;border:1px solid var(--line);
-    border-radius:4px;font-family:'Inter',sans-serif;font-size:14px;
-    background:#fff;color:var(--ink);
-  }
-  select:focus, input:focus, textarea:focus{
-    outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold);
-  }
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:6px;
-    background:var(--navy);color:#fff;border:none;border-radius:4px;
-    padding:11px 20px;font-family:'Inter',sans-serif;font-weight:600;
-    font-size:14px;cursor:pointer;transition:.15s;
-  }
-  .btn:hover{background:var(--navy-dark);}
-  .btn.gold{background:var(--gold);}
-  .btn.gold:hover{background:#9c6f2f;}
-  .btn.block{width:100%;}
-  .btn.ghost{background:transparent;color:var(--navy);border:1px solid var(--navy);}
-  .btn.ghost:hover{background:var(--navy);color:#fff;}
-  .btn:disabled{opacity:.45;cursor:not-allowed;}
-  .hint{font-size:12px;color:var(--ink-soft);margin-top:10px;line-height:1.5;}
-  .login-error{
-    background:#fbeaea;border:1px solid var(--maroon);color:var(--maroon);
-    font-size:12.5px;font-weight:600;padding:9px 12px;border-radius:5px;margin-bottom:12px;
-  }
-  .link-btn{
-    background:none;border:none;color:var(--gold);font-weight:600;font-size:12px;
-    cursor:pointer;text-decoration:underline;padding:0;margin-left:4px;font-family:inherit;
-  }
-  .creds-panel{
-    margin-top:12px;border:1px solid var(--line);border-radius:6px;overflow:hidden;
-  }
-  .creds-panel table{width:100%;border-collapse:collapse;font-size:12px;}
-  .creds-panel th{
-    background:var(--navy);color:#fff;text-align:left;padding:7px 10px;font-weight:600;
-  }
-  .creds-panel td{padding:7px 10px;border-top:1px solid var(--line);color:var(--ink-soft);}
-  .creds-panel td.mono, .creds-panel th.mono{font-family:'IBM Plex Mono',monospace;}
+/* login */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.login-card{background:var(--card);border:1px solid var(--line);border-radius:6px;max-width:560px;width:100%;padding:36px 32px;box-shadow:0 18px 40px -20px rgba(16,26,48,.35)}
+.login-card h1{text-align:center;font-size:24px;margin:0;color:var(--navy)}
+.subtitle{text-align:center;color:var(--soft);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin:2px 0 24px}
+.role-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.role-btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:12px 4px;font:600 12.5px 'Inter',sans-serif;color:var(--soft);cursor:pointer}
+.role-btn span{display:block;font-size:22px;margin-bottom:4px}
+.role-btn:hover{border-color:var(--gold);color:var(--navy)}
+.role-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.field{margin-bottom:14px}
+label{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--soft);margin-bottom:6px}
+input[type=text],input[type=password],textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:4px;font:14px 'Inter',sans-serif;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;border:none;border-radius:4px;padding:11px 20px;font:600 14px 'Inter',sans-serif;cursor:pointer}
+.btn:hover{background:var(--navy-d)}
+.btn.gold{background:var(--gold)}.btn.gold:hover{background:#9c6f2f}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.error{background:#fbeaea;border:1px solid var(--maroon);color:var(--maroon);font-size:12.5px;font-weight:600;padding:9px 12px;border-radius:5px;margin-bottom:12px}
+.hint{font-size:12px;color:var(--soft);margin-top:10px;line-height:1.5}
 
-  /* ---------- App shell ---------- */
-  #app{display:none;min-height:100vh;}
-  .topbar{
-    background:var(--navy);color:#fff;
-    display:flex;align-items:center;justify-content:space-between;
-    padding:12px 24px;
-    border-bottom:3px solid var(--gold);
-  }
-  .topbar .brand{display:flex;align-items:center;gap:12px;}
-  .topbar .brand .crest{width:38px;height:38px;font-size:15px;margin:0;}
-  .topbar .brand-text .name{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;}
-  .topbar .brand-text .tag{font-size:11px;color:var(--gold-light);letter-spacing:.06em;text-transform:uppercase;}
-  .topbar .who{display:flex;align-items:center;gap:14px;}
-  .who .badge{
-    background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.25);
-    padding:6px 12px;border-radius:20px;font-size:12.5px;
-  }
-  .who .badge b{color:var(--gold-light);}
-  .who .signout{
-    background:transparent;border:1px solid rgba(255,255,255,0.4);color:#fff;
-    padding:7px 14px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit;
-  }
-  .who .signout:hover{background:rgba(255,255,255,0.12);}
+/* shell */
+.topbar{background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 24px;border-bottom:3px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .crest{width:38px;height:38px;font-size:15px;margin:0}
+.brand .n{font:700 17px 'Playfair Display',serif}
+.brand .t{font-size:11px;color:var(--gold-l);letter-spacing:.06em;text-transform:uppercase}
+.who{display:flex;align-items:center;gap:12px}
+.badge{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:20px;font-size:12.5px}
+.badge b{color:var(--gold-l)}
+.signout{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;padding:7px 14px;border-radius:4px;font:13px 'Inter',sans-serif;cursor:pointer}
+.layout{display:flex;max-width:1180px;margin:0 auto}
+.sidebar{width:220px;flex-shrink:0;padding:24px 14px}
+.sidebar button{width:100%;text-align:left;background:none;border:none;padding:11px 14px;border-radius:5px;font:600 14px 'Inter',sans-serif;color:var(--soft);cursor:pointer;margin-bottom:4px}
+.sidebar button:hover{background:#eee3c8}
+.sidebar button.active{background:var(--navy);color:#fff}
+.info{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;font-size:11.5px;color:var(--soft);line-height:1.6;margin-top:14px}
+.info b{color:var(--navy)}
+.main{flex:1;padding:26px 26px 60px;min-width:0}
+.page-title{font:600 24px 'Playfair Display',serif;color:var(--navy);margin:0 0 4px}
+.page-sub{color:var(--soft);font-size:13.5px;margin-bottom:20px}
+.form-card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px;margin-bottom:24px}
+.note{background:#fbf6e8;border:1px dashed var(--gold);border-radius:5px;padding:10px 14px;font-size:12.5px;color:var(--amber);margin-bottom:18px}
+.file-drop{border:1.5px dashed var(--line);border-radius:6px;padding:18px;text-align:center;cursor:pointer;font-size:13px;color:var(--soft);background:#fff}
+.file-drop:hover,.file-drop.over{border-color:var(--gold)}
+#imgWrap{margin-top:12px}
+#imgWrap img{max-height:140px;border-radius:5px;border:1px solid var(--line)}
+.link{background:none;border:none;color:var(--maroon);text-decoration:underline;cursor:pointer;font:12px 'Inter',sans-serif;margin-left:10px}
 
-  .layout{display:flex;max-width:1180px;margin:0 auto;}
-  .sidebar{
-    width:220px;flex-shrink:0;padding:24px 14px;
-  }
-  .sidebar button{
-    width:100%;text-align:left;background:none;border:none;
-    padding:11px 14px;border-radius:5px;font-family:'Inter',sans-serif;
-    font-size:14px;font-weight:600;color:var(--ink-soft);cursor:pointer;
-    display:flex;align-items:center;gap:9px;margin-bottom:4px;
-  }
-  .sidebar button:hover{background:#eee3c8;}
-  .sidebar button.active{background:var(--navy);color:#fff;}
-  .sidebar .divider{height:1px;background:var(--line);margin:14px 6px;}
-  .sidebar .info-box{
-    background:var(--card);border:1px solid var(--line);border-radius:6px;
-    padding:12px;font-size:11.5px;color:var(--ink-soft);line-height:1.6;margin-top:10px;
-  }
-  .sidebar .info-box b{color:var(--navy);}
+/* students table */
+.row{display:grid;grid-template-columns:1fr 1.5fr 1fr 1fr auto;gap:10px;align-items:end}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:13.5px}
+th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-size:12px;letter-spacing:.04em}
+td{padding:10px 14px;border-top:1px solid var(--line)}
 
-  .main{flex:1;padding:26px 26px 60px;min-width:0;}
-  .page-title{font-family:'Playfair Display',serif;font-size:24px;color:var(--navy);margin:0 0 4px;}
-  .page-sub{color:var(--ink-soft);font-size:13.5px;margin-bottom:22px;}
+/* complaints */
+.chips{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;padding:6px 14px;border-radius:20px;font:600 12.5px 'Inter',sans-serif;color:var(--soft);cursor:pointer}
+.chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.case{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:8px;padding:20px 22px;margin-bottom:16px}
+.case.student{border-left-color:var(--gold)}.case.teacher{border-left-color:var(--amber)}.case.principal{border-left-color:var(--maroon)}.case.cpl{border-left-color:var(--forest)}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+.head h3{font:600 18px 'Playfair Display',serif;color:var(--navy);margin:0}
+.stamp{font:600 11px monospace;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border:2px solid currentColor;border-radius:3px;transform:rotate(-3deg);white-space:nowrap}
+.stamp.Pending{color:var(--maroon)}.stamp.In-Progress{color:var(--amber)}.stamp.Resolved{color:var(--forest)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tag{font-size:11.5px;padding:4px 9px;border-radius:4px;font-weight:600;background:#eee3c8;color:var(--navy)}
+.tag.role{background:var(--gold);color:#fff}
+.tag.id{background:var(--navy);color:#fff;font-family:monospace}
+.desc{font-size:14px;line-height:1.6;margin-bottom:14px;white-space:pre-wrap}
+.cf-img{max-width:220px;border-radius:6px;border:1px solid var(--line);cursor:pointer;display:block}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap;gap:10px}
+.time{font-size:11.5px;color:var(--soft)}
+.actions{display:flex;gap:6px}
+.actions button{font:600 11.5px 'Inter',sans-serif;padding:6px 10px;border-radius:4px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--soft)}
+.actions button:hover{border-color:var(--navy);color:var(--navy)}
+.actions button.cur{background:var(--navy);color:#fff;border-color:var(--navy)}
+.empty{text-align:center;padding:60px 20px;color:var(--soft)}
+#modal{position:fixed;inset:0;background:rgba(16,20,32,.82);display:flex;align-items:center;justify-content:center;z-index:50;padding:24px}
+#modal img{max-width:90vw;max-height:85vh;border-radius:6px;border:3px solid #fff}
 
-  /* ---------- Raise complaint form ---------- */
-  .form-card{
-    background:var(--card);border:1px solid var(--line);border-radius:8px;
-    padding:24px;margin-bottom:26px;
-  }
-  .visibility-note{
-    background:#fbf6e8;border:1px dashed var(--gold);border-radius:5px;
-    padding:10px 14px;font-size:12.5px;color:var(--amber);margin-bottom:18px;
-    display:flex;gap:8px;align-items:flex-start;
-  }
-  .file-drop{
-    border:1.5px dashed var(--line);border-radius:6px;padding:18px;
-    text-align:center;cursor:pointer;font-size:13px;color:var(--ink-soft);
-    background:#fff;
-  }
-  .file-drop:hover{border-color:var(--gold);}
-  #imgPreviewWrap{margin-top:12px;display:none;}
-  #imgPreviewWrap img{max-height:140px;border-radius:5px;border:1px solid var(--line);}
-  .remove-img{
-    margin-left:10px;font-size:12px;color:var(--maroon);cursor:pointer;text-decoration:underline;
-    background:none;border:none;font-family:inherit;
-  }
-
-  /* ---------- Filters ---------- */
-  .filter-row{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
-  .filter-chip{
-    border:1px solid var(--line);background:#fff;padding:6px 14px;border-radius:20px;
-    font-size:12.5px;font-weight:600;color:var(--ink-soft);cursor:pointer;
-  }
-  .filter-chip.active{background:var(--navy);color:#fff;border-color:var(--navy);}
-
-  /* ---------- Complaint cards ("case files") ---------- */
-  .case-file{
-    background:var(--card);border:1px solid var(--line);border-radius:8px;
-    padding:20px 22px;margin-bottom:16px;position:relative;overflow:hidden;
-    animation:rise .35s ease;
-    border-left:4px solid var(--navy);
-  }
-  @keyframes rise{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
-  .case-file.role-student{border-left-color:var(--gold);}
-  .case-file.role-teacher{border-left-color:var(--amber);}
-  .case-file.role-principal{border-left-color:var(--maroon);}
-  .case-file.role-cpl{border-left-color:var(--forest);}
-
-  .cf-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px;}
-  .cf-title{font-family:'Playfair Display',serif;font-size:18px;color:var(--navy);margin:0;}
-  .stamp{
-    font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:11px;
-    letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;
-    border:2px solid currentColor;border-radius:3px;transform:rotate(-3deg);
-    white-space:nowrap;
-  }
-  .stamp.Pending{color:var(--maroon);}
-  .stamp.In-Progress{color:var(--amber);}
-  .stamp.Resolved{color:var(--forest);}
-
-  .cf-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
-  .tag{
-    font-size:11.5px;padding:4px 9px;border-radius:4px;font-weight:600;
-    background:#eee3c8;color:var(--navy);
-  }
-  .tag.mono{font-family:'IBM Plex Mono',monospace;background:var(--navy);color:#fff;}
-  .tag.role{background:var(--gold);color:#fff;}
-
-  .cf-desc{font-size:14px;line-height:1.6;color:var(--ink);margin-bottom:14px;white-space:pre-wrap;}
-  .cf-img{
-    max-width:220px;border-radius:6px;border:1px solid var(--line);cursor:pointer;display:block;
-  }
-  .cf-footer{
-    display:flex;justify-content:space-between;align-items:center;margin-top:14px;
-    padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap;gap:10px;
-  }
-  .cf-time{font-size:11.5px;color:var(--ink-soft);}
-  .status-actions{display:flex;gap:6px;}
-  .status-actions button{
-    font-size:11.5px;font-weight:600;padding:6px 10px;border-radius:4px;
-    border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink-soft);
-  }
-  .status-actions button:hover{border-color:var(--navy);color:var(--navy);}
-  .status-actions button.current{background:var(--navy);color:#fff;border-color:var(--navy);}
-
-  .empty-state{
-    text-align:center;padding:60px 20px;color:var(--ink-soft);
-  }
-  .empty-state .icon{font-size:38px;margin-bottom:10px;}
-
-  /* ---------- Image modal ---------- */
-  #imgModal{
-    display:none;position:fixed;inset:0;background:rgba(16,20,32,0.82);
-    align-items:center;justify-content:center;z-index:50;padding:24px;
-  }
-  #imgModal img{max-width:90vw;max-height:85vh;border-radius:6px;border:3px solid #fff;}
-  #imgModal .close-modal{
-    position:absolute;top:20px;right:28px;color:#fff;font-size:26px;cursor:pointer;
-    background:none;border:none;
-  }
-
-  @media (max-width:820px){
-    .layout{flex-direction:column;}
-    .sidebar{width:100%;display:flex;overflow-x:auto;padding:14px;gap:6px;}
-    .sidebar button{white-space:nowrap;margin-bottom:0;}
-    .sidebar .divider,.sidebar .info-box{display:none;}
-    .role-grid{grid-template-columns:repeat(2,1fr);}
-  }
+@media(max-width:820px){
+ .layout{flex-direction:column}
+ .sidebar{width:100%;display:flex;overflow-x:auto;padding:14px;gap:6px}
+ .sidebar button{white-space:nowrap;margin:0}
+ .info{display:none}
+ .role-grid{grid-template-columns:repeat(2,1fr)}
+ .row{grid-template-columns:1fr}
+ .topbar{padding:10px 14px}
+}
 </style>
 </head>
 <body>
 
-<!-- ============ LOGIN SCREEN ============ -->
-<div id="loginScreen">
+<!-- LOGIN -->
+<div id="login">
   <div class="login-card">
     <div class="crest">SX</div>
     <h1>St. Xavier's College</h1>
@@ -302,36 +117,25 @@
 
     <label>Sign in as</label>
     <div class="role-grid" id="roleGrid">
-      <div class="role-btn" data-role="principal"><span class="icon">🎓</span>Principal</div>
-      <div class="role-btn" data-role="teacher"><span class="icon">📘</span>Teacher</div>
-      <div class="role-btn" data-role="student"><span class="icon">🧑‍🎓</span>Student</div>
-      <div class="role-btn" data-role="cpl"><span class="icon">🏅</span>Pupil Leader</div>
+      <button type="button" class="role-btn" data-role="principal"><span>🎓</span>Principal</button>
+      <button type="button" class="role-btn" data-role="teacher"><span>📘</span>Teacher</button>
+      <button type="button" class="role-btn" data-role="student"><span>🧑‍🎓</span>Student</button>
+      <button type="button" class="role-btn" data-role="cpl"><span>🏅</span>Pupil Leader</button>
     </div>
 
     <div id="loginFields"></div>
-
-    <div id="loginError" class="login-error" style="display:none;"></div>
-
+    <div id="loginError" class="error hidden"></div>
     <button class="btn gold block" id="loginBtn" disabled>Select a role to continue</button>
-
-    <div class="hint">
-      Each role signs in with its own username and password.
-      <button type="button" id="toggleCredsBtn" class="link-btn">Show demo credentials</button>
-    </div>
-
-    <div id="credsPanel" class="creds-panel" style="display:none;"></div>
+    <div class="hint" id="loginHint"></div>
   </div>
 </div>
 
-<!-- ============ APP ============ -->
-<div id="app">
+<!-- APP -->
+<div id="app" class="hidden">
   <div class="topbar">
     <div class="brand">
       <div class="crest">SX</div>
-      <div class="brand-text">
-        <div class="name">St. Xavier's College</div>
-        <div class="tag">Grievance Register</div>
-      </div>
+      <div><div class="n">St. Xavier's College</div><div class="t">Grievance Register</div></div>
     </div>
     <div class="who">
       <div class="badge" id="whoBadge"></div>
@@ -341,484 +145,363 @@
 
   <div class="layout">
     <div class="sidebar">
-      <button class="active" data-view="inbox" id="navInbox">📂 Complaint Register</button>
-      <button data-view="raise" id="navRaise">📝 Raise a Complaint</button>
-      <div class="divider"></div>
-      <div class="info-box" id="visibilityInfo"></div>
+      <button data-view="inbox" class="active">📂 Complaint Register</button>
+      <button data-view="raise">📝 Raise a Complaint</button>
+      <button data-view="teachers" id="navTeachers" class="hidden">👩‍🏫 Manage Teachers</button>
+      <button data-view="students" id="navStudents" class="hidden">👥 My Students</button>
+      <div class="info" id="info"></div>
     </div>
 
     <div class="main">
-      <!-- RAISE VIEW -->
-      <div id="raiseView" style="display:none;">
+      <!-- RAISE -->
+      <div id="raiseView" class="hidden">
         <h2 class="page-title">Raise a Complaint</h2>
         <div class="page-sub">Fill in the details below. You can attach a photo as proof.</div>
-
         <div class="form-card">
-          <div class="visibility-note" id="raiseVisibilityNote">⚑ &nbsp;</div>
-
-          <div class="field-row">
-            <label>Complaint Title</label>
-            <input type="text" id="cfTitle" placeholder="e.g. Broken lab equipment in Chemistry block">
+          <div class="note" id="raiseNote"></div>
+          <div class="field"><label for="cfTitle">Complaint Title</label>
+            <input type="text" id="cfTitle" maxlength="120" placeholder="e.g. Broken lab equipment in Chemistry block"></div>
+          <div class="field"><label for="cfDesc">Description</label>
+            <textarea id="cfDesc" rows="4" maxlength="1500" placeholder="Describe the issue in detail..."></textarea></div>
+          <div class="field"><label>Photo Proof (optional, max 1.5 MB)</label>
+            <div class="file-drop" id="fileDrop" tabindex="0">Click to choose an image, or drag one here</div>
+            <input type="file" id="cfImage" accept="image/*" class="hidden">
+            <div id="imgWrap" class="hidden"><img id="imgPreview" alt="Preview"><button class="link" id="removeImg">Remove image</button></div>
           </div>
-          <div class="field-row">
-            <label>Description</label>
-            <textarea id="cfDesc" rows="4" placeholder="Describe the issue in detail..."></textarea>
-          </div>
-          <div class="field-row">
-            <label>Attach Photo Proof (optional)</label>
-            <div class="file-drop" id="fileDrop">Click to choose an image, or drag one here</div>
-            <input type="file" id="cfImage" accept="image/*" style="display:none;">
-            <div id="imgPreviewWrap">
-              <img id="imgPreview" src="">
-              <button class="remove-img" id="removeImgBtn">Remove image</button>
-            </div>
-          </div>
-          <button class="btn gold" id="submitComplaintBtn">Submit Complaint</button>
+          <div id="raiseError" class="error hidden"></div>
+          <button class="btn gold" id="submitBtn">Submit Complaint</button>
         </div>
       </div>
 
-      <!-- INBOX VIEW -->
+      <!-- TEACHERS (principal only) -->
+      <div id="teachersView" class="hidden">
+        <h2 class="page-title">Manage Teachers</h2>
+        <div class="page-sub">Create a login for each class teacher. Each teacher then creates accounts for their own students.</div>
+        <div class="form-card">
+          <div class="row">
+            <div><label for="tName">Teacher Name</label><input type="text" id="tName" maxlength="60" placeholder="e.g. Prof. Meera Krishnan"></div>
+            <div><label for="tClass">Class</label><input type="text" id="tClass" maxlength="40" placeholder="e.g. III BSc CS - A"></div>
+            <div><label for="tUser">Username</label><input type="text" id="tUser" maxlength="30" autocomplete="off"></div>
+            <div><label for="tPass">Password</label><input type="text" id="tPass" maxlength="30" autocomplete="off"></div>
+            <button class="btn gold" id="addTeacherBtn">Add Teacher</button>
+          </div>
+          <div id="tError" class="error hidden" style="margin-top:12px"></div>
+        </div>
+        <div id="teacherList"></div>
+      </div>
+
+      <!-- STUDENTS (class teacher only) -->
+      <div id="studentsView" class="hidden">
+        <h2 class="page-title">My Students</h2>
+        <div class="page-sub">Create a login for each student in your class. Share the username and password with them.</div>
+        <div class="form-card">
+          <div class="row">
+            <div><label for="stId">Student ID</label><input type="text" id="stId" maxlength="20" placeholder="e.g. STU-1001"></div>
+            <div><label for="stName">Student Name</label><input type="text" id="stName" maxlength="60" placeholder="e.g. Aarav Menon"></div>
+            <div><label for="stUser">Username</label><input type="text" id="stUser" maxlength="30" autocomplete="off"></div>
+            <div><label for="stPass">Password</label><input type="text" id="stPass" maxlength="30" autocomplete="off"></div>
+            <button class="btn gold" id="addStudentBtn">Add Student</button>
+          </div>
+          <div id="stError" class="error hidden" style="margin-top:12px"></div>
+        </div>
+        <div id="studentList"></div>
+      </div>
+
+      <!-- INBOX -->
       <div id="inboxView">
         <h2 class="page-title">Complaint Register</h2>
         <div class="page-sub" id="inboxSub"></div>
-
-        <div class="filter-row" id="filterRow">
-          <div class="filter-chip active" data-status="all">All</div>
-          <div class="filter-chip" data-status="Pending">Pending</div>
-          <div class="filter-chip" data-status="In Progress">In Progress</div>
-          <div class="filter-chip" data-status="Resolved">Resolved</div>
+        <div class="chips" id="chips">
+          <button class="chip active" data-status="all">All</button>
+          <button class="chip" data-status="Pending">Pending</button>
+          <button class="chip" data-status="In Progress">In Progress</button>
+          <button class="chip" data-status="Resolved">Resolved</button>
         </div>
-
-        <div id="cardsWrap"></div>
+        <div id="cards"></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- IMAGE MODAL -->
-<div id="imgModal">
-  <button class="close-modal" id="closeModalBtn">✕</button>
-  <img id="modalImg" src="">
-</div>
+<div id="modal" class="hidden"><img id="modalImg" alt="Complaint photo"></div>
 
 <script>
-/* ============================================================
-   DATA
-   ============================================================ */
-const STUDENTS = [
-  {studentId:'STU-1001', roll:'21CS014', name:'Aarav Menon',  username:'aarav.menon',  password:'stud@1001'},
-  {studentId:'STU-1002', roll:'21CS027', name:'Divya Nair',   username:'divya.nair',   password:'stud@1002'},
-  {studentId:'STU-1003', roll:'21EC009', name:'Rohan Iyer',   username:'rohan.iyer',   password:'stud@1003'},
-  {studentId:'STU-1004', roll:'21ME042', name:'Sneha Pillai', username:'sneha.pillai', password:'stud@1004'},
-  {studentId:'STU-1005', roll:'21CS033', name:'Karthik Raja', username:'karthik.raja', password:'stud@1005'},
-];
-const CPL_USER = {studentId:'STU-1000', roll:'21CS001', name:'Ananya Rao', username:'ananya.cpl', password:'cpl@2026'};
-const TEACHER_USER = {name:'Prof. Meera Krishnan', dept:'Computer Science', username:'meera.teacher', password:'teach@2026'};
-const PRINCIPAL_USER = {name:'Dr. S. Venkataraman', username:'principal', password:'admin@2026'};
+/* ============ CONFIG: fixed logins (Teachers are created by the Principal) ============ */
+const STAFF = {
+  principal:{name:'Dr. S. Venkataraman', username:'principal',    password:'admin@2026'},
+  cpl:      {name:'Ananya Rao',           username:'ananya.cpl',    password:'cpl@2026'}
+};
 
-let currentUser = null; // { role, name, roll?, studentId? }
-let complaints = [];    // in-memory only (resets on page reload)
-let uploadedImageData = null;
-let activeStatusFilter = 'all';
-let currentView = 'inbox';
-let idCounter = 1;
+/* ============ STORAGE (empty by default) ============ */
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)) || []; }catch(e){ return []; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+};
+let students   = store.get('sx_students');    // {id, name, username, password, teacher}
+let teachers   = store.get('sx_teachers');    // {name, className, username, password}
+let complaints = store.get('sx_complaints');
 
-/* Seed a couple of demo complaints so the register isn't empty */
-function seedComplaints(){
-  complaints.push({
-    id: idCounter++,
-    title:'Leaking pipe in Boys Hostel, Block C',
-    description:'Water has been leaking from the ceiling near room C-204 for three days, damaging books and bedding.',
-    imageData:null,
-    raisedByRole:'student',
-    raisedByName:STUDENTS[0].name,
-    roll:STUDENTS[0].roll,
-    studentId:STUDENTS[0].studentId,
-    timestamp: Date.now()-1000*60*60*20,
-    status:'Pending',
-    visibleTo:['principal','cpl']
-  });
-  complaints.push({
-    id: idCounter++,
-    title:'Insufficient lab equipment for practicals',
-    description:'The Physics lab does not have enough voltmeters for batch B — students are sharing 1 device between 6 people.',
-    imageData:null,
-    raisedByRole:'teacher',
-    raisedByName:TEACHER_USER.name,
-    timestamp: Date.now()-1000*60*60*40,
-    status:'In Progress',
-    visibleTo:['principal','teacher','student','cpl']
-  });
+/* ============ STATE ============ */
+let user = null, selectedRole = null, image = null, statusFilter = 'all';
+const $ = id => document.getElementById(id);
+const ROLE = {principal:'Principal', teacher:'Teacher', student:'Student', cpl:'Pupil Leader'};
+const esc = s => { const d=document.createElement('div'); d.textContent=s ?? ''; return d.innerHTML; };
+
+/* ============ RULES ============
+   Student complaint -> Principal, Pupil Leader, and the student themself
+   Everyone else's   -> visible to all                                    */
+function canView(c){
+  if(c.role !== 'student') return true;
+  if(user.role === 'principal' || user.role === 'cpl') return true;
+  return user.role === 'student' && c.studentId === user.studentId;
 }
-seedComplaints();
-
-/* ============================================================
-   VISIBILITY RULES
-   ------------------------------------------------------------
-   - Student raises  -> visible ONLY to Principal + Pupil Leader
-                        (plus the student who raised it, to track status)
-   - Teacher raises   -> visible to EVERYONE
-   - Principal raises -> visible to EVERYONE
-   - Pupil Leader raises -> visible to EVERYONE (same authority tier
-                        as Teacher/Principal)
-   ============================================================ */
-function visibleToForRole(role){
-  if(role === 'student') return ['principal','cpl'];
-  return ['principal','teacher','student','cpl'];
-}
-
-function canView(c, user){
-  if(c.visibleTo.includes(user.role)) return true;
-  // a student can always see the status of their own complaint,
-  // even though other students / the teacher cannot
-  if(c.raisedByRole === 'student' && user.role === 'student' && c.studentId === user.studentId) return true;
+function canModerate(c){
+  if(user.role === 'principal') return true;
+  if(user.role === 'cpl') return c.role === 'student' || c.role === 'cpl';
+  if(user.role === 'teacher') return c.role === 'teacher' && c.owner === user.username;
   return false;
 }
 
-function canModerate(c, user){
-  // only Principal, Teacher and Pupil Leader can update case status,
-  // and only for complaints they are permitted to view
-  return ['principal','teacher','cpl'].includes(user.role) && canView(c, user);
-}
-
-/* ============================================================
-   LOGIN SCREEN
-   ============================================================ */
-const roleGrid = document.getElementById('roleGrid');
-const loginFields = document.getElementById('loginFields');
-const loginBtn = document.getElementById('loginBtn');
-let selectedRole = null;
-
-roleGrid.addEventListener('click', (e)=>{
-  const btn = e.target.closest('.role-btn');
-  if(!btn) return;
-  selectedRole = btn.dataset.role;
-  [...roleGrid.children].forEach(c=>c.classList.remove('active'));
-  btn.classList.add('active');
+/* ============ LOGIN ============ */
+$('roleGrid').addEventListener('click', e=>{
+  const b = e.target.closest('.role-btn'); if(!b) return;
+  selectedRole = b.dataset.role;
+  document.querySelectorAll('.role-btn').forEach(x=>x.classList.toggle('active', x===b));
   renderLoginFields();
 });
 
-const placeholders = {
-  principal:'e.g. principal',
-  teacher:'e.g. meera.teacher',
-  student:'e.g. aarav.menon',
-  cpl:'e.g. ananya.cpl'
-};
-
 function renderLoginFields(){
-  hideLoginError();
-  loginFields.innerHTML = `
-    <div class="field-row">
-      <label>Username</label>
-      <input type="text" id="loginUsername" placeholder="${placeholders[selectedRole]}" autocomplete="off">
-    </div>
-    <div class="field-row">
-      <label>Password</label>
-      <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="off">
-    </div>`;
-  document.getElementById('loginUsername').addEventListener('input', updateLoginBtn);
-  document.getElementById('loginPassword').addEventListener('input', updateLoginBtn);
-  document.getElementById('loginPassword').addEventListener('keydown', (e)=>{
-    if(e.key === 'Enter' && !loginBtn.disabled) loginBtn.click();
-  });
-  updateLoginBtn();
+  hide('loginError');
+  $('loginFields').innerHTML =
+    `<div class="field"><label for="f1">Username</label><input type="text" id="f1" autocomplete="off"></div>
+     <div class="field"><label for="f2">Password</label><input type="password" id="f2" autocomplete="off"></div>`;
+  $('loginHint').textContent = selectedRole==='student' ? 'Your class teacher creates your username and password.'
+                             : selectedRole==='teacher' ? 'The Principal creates your username and password.' : '';
+  ['f1','f2'].forEach(id=>$(id).addEventListener('input', updateBtn));
+  $('f2').addEventListener('keydown', e=>{ if(e.key==='Enter' && !$('loginBtn').disabled) $('loginBtn').click(); });
+  updateBtn();
+}
+function updateBtn(){
+  const ok = selectedRole && $('f1') && $('f1').value.trim() && $('f2').value;
+  $('loginBtn').disabled = !ok;
+  $('loginBtn').textContent = ok ? 'Sign In' : (selectedRole ? 'Enter your details' : 'Select a role to continue');
 }
 
-function updateLoginBtn(){
-  const u = document.getElementById('loginUsername');
-  const p = document.getElementById('loginPassword');
-  const ok = selectedRole && u && p && u.value.trim() !== '' && p.value !== '';
-  loginBtn.disabled = !ok;
-  loginBtn.textContent = ok ? 'Sign In' : 'Select a role to continue';
+function authenticate(){
+  const a = $('f1').value.trim(), b = $('f2').value, lc = a.toLowerCase();
+  if(selectedRole === 'student'){
+    const s = students.find(x => x.username.toLowerCase() === lc && x.password === b);
+    return s ? {role:'student', name:s.name, studentId:s.id, username:s.username} : null;
+  }
+  if(selectedRole === 'teacher'){
+    const t = teachers.find(x => x.username.toLowerCase() === lc && x.password === b);
+    return t ? {role:'teacher', name:t.name, username:t.username} : null;
+  }
+  const st = STAFF[selectedRole];
+  return (st && a === st.username && b === st.password) ? {role:selectedRole, name:st.name, username:st.username} : null;
 }
 
-function hideLoginError(){
-  const el = document.getElementById('loginError');
-  el.style.display = 'none';
-  el.textContent = '';
-}
-function showLoginError(msg){
-  const el = document.getElementById('loginError');
-  el.textContent = msg;
-  el.style.display = 'block';
-}
-
-function authenticate(role, username, password){
-  if(role === 'principal'){
-    return (username === PRINCIPAL_USER.username && password === PRINCIPAL_USER.password)
-      ? {role:'principal', name:PRINCIPAL_USER.name} : null;
-  }
-  if(role === 'teacher'){
-    return (username === TEACHER_USER.username && password === TEACHER_USER.password)
-      ? {role:'teacher', name:TEACHER_USER.name} : null;
-  }
-  if(role === 'cpl'){
-    return (username === CPL_USER.username && password === CPL_USER.password)
-      ? {role:'cpl', name:CPL_USER.name, roll:CPL_USER.roll, studentId:CPL_USER.studentId} : null;
-  }
-  if(role === 'student'){
-    const s = STUDENTS.find(st => st.username === username && st.password === password);
-    return s ? {role:'student', name:s.name, roll:s.roll, studentId:s.studentId} : null;
-  }
-  return null;
-}
-
-loginBtn.addEventListener('click', ()=>{
-  const username = document.getElementById('loginUsername').value.trim();
-  const password = document.getElementById('loginPassword').value;
-  const user = authenticate(selectedRole, username, password);
-  if(!user){
-    showLoginError('Invalid username or password for this role. Please try again.');
-    return;
-  }
-  hideLoginError();
-  currentUser = user;
-  enterApp();
+$('loginBtn').addEventListener('click', ()=>{
+  const u = authenticate();
+  if(!u){ show('loginError', 'Wrong username or password for this role.'); return; }
+  user = u; enterApp();
 });
 
-/* ---- demo credentials helper panel ---- */
-document.getElementById('toggleCredsBtn').addEventListener('click', ()=>{
-  const panel = document.getElementById('credsPanel');
-  const btn = document.getElementById('toggleCredsBtn');
-  if(panel.style.display === 'none'){
-    panel.innerHTML = `
-      <table>
-        <tr><th>Role</th><th>Username</th><th class="mono">Password</th></tr>
-        <tr><td>Principal</td><td class="mono">${PRINCIPAL_USER.username}</td><td class="mono">${PRINCIPAL_USER.password}</td></tr>
-        <tr><td>Teacher</td><td class="mono">${TEACHER_USER.username}</td><td class="mono">${TEACHER_USER.password}</td></tr>
-        <tr><td>Pupil Leader</td><td class="mono">${CPL_USER.username}</td><td class="mono">${CPL_USER.password}</td></tr>
-        ${STUDENTS.map(s=>`<tr><td>Student — ${s.name}</td><td class="mono">${s.username}</td><td class="mono">${s.password}</td></tr>`).join('')}
-      </table>`;
-    panel.style.display = 'block';
-    btn.textContent = 'Hide demo credentials';
-  } else {
-    panel.style.display = 'none';
-    btn.textContent = 'Show demo credentials';
-  }
-});
-
-/* ============================================================
-   APP SHELL
-   ============================================================ */
+/* ============ APP ============ */
 function enterApp(){
-  document.getElementById('loginScreen').style.display = 'none';
-  document.getElementById('app').style.display = 'block';
-
-  const roleLabel = {principal:'Principal', teacher:'Teacher', student:'Student', cpl:'Pupil Leader'}[currentUser.role];
-  let badgeHtml = `<b>${currentUser.name}</b> · ${roleLabel}`;
-  if(currentUser.roll) badgeHtml += ` · Roll ${currentUser.roll}`;
-  document.getElementById('whoBadge').innerHTML = badgeHtml;
-
-  const infoBox = document.getElementById('visibilityInfo');
-  const infoText = {
-    principal:'As <b>Principal</b> you can see every complaint raised by anyone in the college.',
-    teacher:'As <b>Teacher</b> you can see complaints raised by Teachers and the Principal. Complaints raised directly by students are routed to the Principal and Pupil Leader only.',
-    student:'As a <b>Student</b> you can raise complaints (visible to the Principal &amp; Pupil Leader) and see complaints raised by Teachers or the Principal.',
-    cpl:'As <b>Pupil Leader</b> you receive every student complaint, plus everything Teachers and the Principal raise.'
-  }[currentUser.role];
-  infoBox.innerHTML = infoText;
-
-  goToView('inbox');
-  renderComplaints();
+  hide('login'); $('app').classList.remove('hidden');
+  $('whoBadge').innerHTML = `<b>${esc(user.name)}</b> · ${ROLE[user.role]}` + (user.studentId ? ` · ${esc(user.studentId)}` : '');
+  $('navTeachers').classList.toggle('hidden', user.role !== 'principal');
+  $('navStudents').classList.toggle('hidden', user.role !== 'teacher');
+  $('info').innerHTML = {
+    principal:'As <b>Principal</b> you see every complaint and create the Teacher logins.',
+    teacher:'As <b>Teacher</b> you see complaints from Teachers, the Principal and the Pupil Leader. Student complaints go to the Principal and Pupil Leader only. You create logins for your own class students.',
+    student:'As a <b>Student</b> your complaints go only to the Principal and Pupil Leader. You can also see complaints raised by staff.',
+    cpl:'As <b>Pupil Leader</b> you receive every student complaint, plus everything staff raise.'
+  }[user.role];
+  goTo('inbox');
 }
 
-document.getElementById('signOutBtn').addEventListener('click', ()=>{
-  currentUser = null;
-  selectedRole = null;
-  loginFields.innerHTML = '';
-  hideLoginError();
-  document.getElementById('credsPanel').style.display = 'none';
-  document.getElementById('toggleCredsBtn').textContent = 'Show demo credentials';
-  [...roleGrid.children].forEach(c=>c.classList.remove('active'));
-  loginBtn.disabled = true;
-  loginBtn.textContent = 'Select a role to continue';
-  document.getElementById('app').style.display = 'none';
-  document.getElementById('loginScreen').style.display = 'flex';
+$('signOutBtn').addEventListener('click', ()=>{
+  user = null; selectedRole = null; image = null; statusFilter = 'all';
+  ['cfTitle','cfDesc','stId','stName','stUser','stPass','tName','tClass','tUser','tPass'].forEach(id=>$(id).value='');
+  $('cfImage').value=''; hide('imgWrap');
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active', c.dataset.status==='all'));
+  document.querySelectorAll('.role-btn').forEach(x=>x.classList.remove('active'));
+  $('loginFields').innerHTML=''; $('loginHint').textContent=''; hide('loginError');
+  $('loginBtn').disabled = true; $('loginBtn').textContent = 'Select a role to continue';
+  $('app').classList.add('hidden'); $('login').classList.remove('hidden');
 });
 
-document.getElementById('navInbox').addEventListener('click', ()=>goToView('inbox'));
-document.getElementById('navRaise').addEventListener('click', ()=>goToView('raise'));
+document.querySelector('.sidebar').addEventListener('click', e=>{
+  const b = e.target.closest('button[data-view]'); if(b) goTo(b.dataset.view);
+});
 
-function goToView(view){
-  currentView = view;
-  document.getElementById('navInbox').classList.toggle('active', view==='inbox');
-  document.getElementById('navRaise').classList.toggle('active', view==='raise');
-  document.getElementById('inboxView').style.display = view==='inbox' ? 'block':'none';
-  document.getElementById('raiseView').style.display = view==='raise' ? 'block':'none';
-  if(view==='raise') renderRaiseNote();
-  if(view==='inbox') renderComplaints();
+function goTo(view){
+  document.querySelectorAll('.sidebar button').forEach(b=>b.classList.toggle('active', b.dataset.view===view));
+  $('inboxView').classList.toggle('hidden', view!=='inbox');
+  $('raiseView').classList.toggle('hidden', view!=='raise');
+  $('studentsView').classList.toggle('hidden', view!=='students');
+  $('teachersView').classList.toggle('hidden', view!=='teachers');
+  if(view==='raise')    renderNote();
+  if(view==='inbox')    renderComplaints();
+  if(view==='students') renderStudents();
+  if(view==='teachers') renderTeachers();
 }
 
-function renderRaiseNote(){
-  const note = document.getElementById('raiseVisibilityNote');
-  if(currentUser.role === 'student'){
-    note.innerHTML = `⚑ &nbsp;This complaint will be sent only to the <b>Principal</b> and the <b>Pupil Leader</b> — it will be tagged with your Roll No. <span class="mono">${currentUser.roll}</span>.`;
-  } else if(currentUser.role === 'teacher'){
-    note.innerHTML = `⚑ &nbsp;This complaint will be visible to <b>everyone</b> — Principal, Teachers, Students and Pupil Leader.`;
-  } else if(currentUser.role === 'principal'){
-    note.innerHTML = `⚑ &nbsp;This complaint will be visible to <b>everyone</b> in the register.`;
-  } else if(currentUser.role === 'cpl'){
-    note.innerHTML = `⚑ &nbsp;This complaint will be visible to <b>everyone</b> in the register.`;
+function renderNote(){
+  $('raiseNote').innerHTML = user.role === 'student'
+    ? `⚑ This complaint will be sent only to the <b>Principal</b> and the <b>Pupil Leader</b>, tagged with your Student ID <b>${esc(user.studentId)}</b>.`
+    : `⚑ This complaint will be visible to <b>everyone</b> in the register.`;
+}
+
+/* ============ ACCOUNT MANAGEMENT ============ */
+function usernameTaken(u){
+  u = u.toLowerCase();
+  return Object.values(STAFF).some(x=>x.username.toLowerCase()===u)
+      || teachers.some(x=>x.username.toLowerCase()===u)
+      || students.some(x=>x.username.toLowerCase()===u);
+}
+function checkCreds(un, pw, errId){
+  if(/\s/.test(un)){ show(errId,'Username cannot contain spaces.'); return false; }
+  if(pw.length < 4){ show(errId,'Password must be at least 4 characters.'); return false; }
+  if(usernameTaken(un)){ show(errId,'That username is already taken.'); return false; }
+  return true;
+}
+
+/* --- Teachers (Principal) --- */
+$('addTeacherBtn').addEventListener('click', ()=>{
+  const name=$('tName').value.trim(), cls=$('tClass').value.trim(), un=$('tUser').value.trim(), pw=$('tPass').value.trim();
+  if(!name||!cls||!un||!pw){ show('tError','Fill in all four fields.'); return; }
+  if(!checkCreds(un,pw,'tError')) return;
+  teachers.push({name, className:cls, username:un, password:pw}); store.set('sx_teachers', teachers);
+  ['tName','tClass','tUser','tPass'].forEach(id=>$(id).value=''); hide('tError'); renderTeachers();
+});
+function renderTeachers(){
+  if(!teachers.length){ $('teacherList').innerHTML = `<div class="empty">No teachers added yet.</div>`; return; }
+  $('teacherList').innerHTML = `<table><tr><th>Name</th><th>Class</th><th>Username</th><th>Password</th><th>Students</th><th></th></tr>` +
+    teachers.map(t=>`<tr><td>${esc(t.name)}</td><td>${esc(t.className)}</td><td>${esc(t.username)}</td><td>${esc(t.password)}</td>
+      <td>${students.filter(s=>s.teacher===t.username).length}</td><td><button class="link" data-del="${esc(t.username)}">Remove</button></td></tr>`).join('') + `</table>`;
+}
+$('teacherList').addEventListener('click', e=>{
+  const b = e.target.closest('[data-del]'); if(!b) return;
+  const t = teachers.find(x=>x.username===b.dataset.del); if(!t) return;
+  const n = students.filter(s=>s.teacher===t.username).length;
+  if(confirm(`Remove ${t.name}? Their ${n} student account(s) will also be removed. Past complaints stay in the register.`)){
+    teachers = teachers.filter(x=>x!==t); students = students.filter(s=>s.teacher!==t.username);
+    store.set('sx_teachers', teachers); store.set('sx_students', students); renderTeachers();
   }
+});
+
+/* --- Students (class teacher) --- */
+$('addStudentBtn').addEventListener('click', ()=>{
+  const id=$('stId').value.trim(), name=$('stName').value.trim(), un=$('stUser').value.trim(), pw=$('stPass').value.trim();
+  if(!id||!name||!un||!pw){ show('stError','Fill in all four fields.'); return; }
+  if(students.some(s=>s.id.toLowerCase()===id.toLowerCase())){ show('stError','That Student ID already exists.'); return; }
+  if(!checkCreds(un,pw,'stError')) return;
+  students.push({id, name, username:un, password:pw, teacher:user.username}); store.set('sx_students', students);
+  ['stId','stName','stUser','stPass'].forEach(x=>$(x).value=''); hide('stError'); renderStudents();
+});
+function renderStudents(){
+  const mine = students.filter(s=>s.teacher===user.username);
+  if(!mine.length){ $('studentList').innerHTML = `<div class="empty">No students added yet.</div>`; return; }
+  $('studentList').innerHTML = `<table><tr><th>Student ID</th><th>Name</th><th>Username</th><th>Password</th><th></th></tr>` +
+    mine.map(s=>`<tr><td>${esc(s.id)}</td><td>${esc(s.name)}</td><td>${esc(s.username)}</td><td>${esc(s.password)}</td>
+      <td><button class="link" data-del="${esc(s.username)}">Remove</button></td></tr>`).join('') + `</table>`;
 }
+$('studentList').addEventListener('click', e=>{
+  const b = e.target.closest('[data-del]'); if(!b) return;
+  const s = students.find(x=>x.username===b.dataset.del && x.teacher===user.username); if(!s) return;
+  if(confirm(`Remove ${s.name} (${s.id})? Their past complaints will stay in the register.`)){
+    students = students.filter(x=>x!==s); store.set('sx_students', students); renderStudents();
+  }
+});
 
-/* ============================================================
-   RAISE COMPLAINT FORM
-   ============================================================ */
-const fileDrop = document.getElementById('fileDrop');
-const cfImage = document.getElementById('cfImage');
-const imgPreviewWrap = document.getElementById('imgPreviewWrap');
-const imgPreview = document.getElementById('imgPreview');
+/* ============ RAISE COMPLAINT ============ */
+const drop = $('fileDrop');
+drop.addEventListener('click', ()=>$('cfImage').click());
+drop.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); $('cfImage').click(); }});
+drop.addEventListener('dragover', e=>{ e.preventDefault(); drop.classList.add('over'); });
+drop.addEventListener('dragleave', ()=>drop.classList.remove('over'));
+drop.addEventListener('drop', e=>{ e.preventDefault(); drop.classList.remove('over'); loadFile(e.dataTransfer.files[0]); });
+$('cfImage').addEventListener('change', e=>loadFile(e.target.files[0]));
 
-fileDrop.addEventListener('click', ()=>cfImage.click());
-cfImage.addEventListener('change', (e)=>{
-  const file = e.target.files[0];
+function loadFile(file){
   if(!file) return;
-  const reader = new FileReader();
-  reader.onload = (ev)=>{
-    uploadedImageData = ev.target.result;
-    imgPreview.src = uploadedImageData;
-    imgPreviewWrap.style.display = 'block';
-  };
-  reader.readAsDataURL(file);
-});
-document.getElementById('removeImgBtn').addEventListener('click', ()=>{
-  uploadedImageData = null;
-  cfImage.value = '';
-  imgPreviewWrap.style.display = 'none';
-});
-
-document.getElementById('submitComplaintBtn').addEventListener('click', ()=>{
-  const title = document.getElementById('cfTitle').value.trim();
-  const desc = document.getElementById('cfDesc').value.trim();
-  if(!title || !desc){
-    alert('Please fill in both the title and description before submitting.');
-    return;
-  }
-  const complaint = {
-    id: idCounter++,
-    title, description: desc,
-    imageData: uploadedImageData,
-    raisedByRole: currentUser.role,
-    raisedByName: currentUser.name,
-    roll: currentUser.roll || null,
-    studentId: currentUser.studentId || null,
-    timestamp: Date.now(),
-    status: 'Pending',
-    visibleTo: visibleToForRole(currentUser.role)
-  };
-  complaints.unshift(complaint);
-
-  // reset form
-  document.getElementById('cfTitle').value = '';
-  document.getElementById('cfDesc').value = '';
-  uploadedImageData = null;
-  cfImage.value = '';
-  imgPreviewWrap.style.display = 'none';
-
-  goToView('inbox');
-});
-
-/* ============================================================
-   FILTERS
-   ============================================================ */
-document.getElementById('filterRow').addEventListener('click', (e)=>{
-  const chip = e.target.closest('.filter-chip');
-  if(!chip) return;
-  [...document.querySelectorAll('.filter-chip')].forEach(c=>c.classList.remove('active'));
-  chip.classList.add('active');
-  activeStatusFilter = chip.dataset.status;
-  renderComplaints();
-});
-
-/* ============================================================
-   RENDER COMPLAINTS
-   ============================================================ */
-function timeAgo(ts){
-  const mins = Math.floor((Date.now()-ts)/60000);
-  if(mins < 1) return 'just now';
-  if(mins < 60) return mins + ' min ago';
-  const hrs = Math.floor(mins/60);
-  if(hrs < 24) return hrs + ' hr ago';
-  const days = Math.floor(hrs/24);
-  return days + ' day' + (days>1?'s':'') + ' ago';
+  if(!file.type.startsWith('image/')){ show('raiseError','Please choose an image file.'); return; }
+  if(file.size > 1.5*1024*1024){ show('raiseError','Image is too large (max 1.5 MB).'); return; }
+  hide('raiseError');
+  const r = new FileReader();
+  r.onload = ev => { image = ev.target.result; $('imgPreview').src = image; show('imgWrap'); };
+  r.readAsDataURL(file);
 }
+$('removeImg').addEventListener('click', ()=>{ image=null; $('cfImage').value=''; hide('imgWrap'); });
 
-const roleLabels = {principal:'Principal', teacher:'Teacher', student:'Student', cpl:'Pupil Leader'};
+$('submitBtn').addEventListener('click', ()=>{
+  const title = $('cfTitle').value.trim(), desc = $('cfDesc').value.trim();
+  if(!title || !desc){ show('raiseError','Please fill in both the title and description.'); return; }
+  complaints.unshift({
+    id: Date.now(), title, description: desc, image,
+    role: user.role, name: user.name, studentId: user.studentId || null, owner: user.username || null,
+    time: Date.now(), status: 'Pending'
+  });
+  if(!store.set('sx_complaints', complaints)){
+    complaints[0].image = null; store.set('sx_complaints', complaints);
+    alert('Complaint saved, but the photo was too big to store and was left out.');
+  }
+  $('cfTitle').value=''; $('cfDesc').value=''; image=null; $('cfImage').value=''; hide('imgWrap'); hide('raiseError');
+  goTo('inbox');
+});
+
+/* ============ REGISTER ============ */
+$('chips').addEventListener('click', e=>{
+  const c = e.target.closest('.chip'); if(!c) return;
+  document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active', x===c));
+  statusFilter = c.dataset.status; renderComplaints();
+});
+
+function ago(ts){
+  const m = Math.floor((Date.now()-ts)/60000);
+  if(m<1) return 'just now'; if(m<60) return m+' min ago';
+  const h = Math.floor(m/60); if(h<24) return h+' hr ago';
+  const d = Math.floor(h/24); return d+' day'+(d>1?'s':'')+' ago';
+}
 
 function renderComplaints(){
-  const visible = complaints.filter(c=>canView(c, currentUser));
-  const filtered = activeStatusFilter === 'all' ? visible : visible.filter(c=>c.status===activeStatusFilter);
+  const list = complaints.filter(canView).filter(c=>statusFilter==='all' || c.status===statusFilter);
+  $('inboxSub').textContent = `Showing ${list.length} complaint${list.length!==1?'s':''} visible to you as ${ROLE[user.role]}.`;
+  if(!list.length){ $('cards').innerHTML = `<div class="empty"><div style="font-size:38px">🗂️</div>Nothing here yet. The register is clear.</div>`; return; }
 
-  document.getElementById('inboxSub').textContent =
-    `Showing ${filtered.length} complaint${filtered.length!==1?'s':''} visible to you as ${roleLabels[currentUser.role]}.`;
-
-  const wrap = document.getElementById('cardsWrap');
-  if(filtered.length === 0){
-    wrap.innerHTML = `<div class="empty-state"><div class="icon">🗂️</div>Nothing here yet. The register is clear.</div>`;
-    return;
-  }
-
-  wrap.innerHTML = filtered.map(c=>{
-    const statusClass = c.status.replace(' ','-');
-    let metaTags = `<span class="tag role">${roleLabels[c.raisedByRole]}</span>`;
-    metaTags += `<span class="tag">${c.raisedByName}</span>`;
-    if(c.roll) metaTags += `<span class="tag mono">Roll ${c.roll}</span>`;
-    if(c.studentId) metaTags += `<span class="tag mono">${c.studentId}</span>`;
-
-    let imgHtml = '';
-    if(c.imageData){
-      imgHtml = `<img class="cf-img" src="${c.imageData}" onclick="openImgModal('${c.id}')">`;
-    }
-
-    let actionsHtml = '';
-    if(canModerate(c, currentUser)){
-      const statuses = ['Pending','In Progress','Resolved'];
-      actionsHtml = `<div class="status-actions">${statuses.map(s=>
-        `<button class="${s===c.status?'current':''}" onclick="setStatus(${c.id}, '${s}')">${s}</button>`
-      ).join('')}</div>`;
-    }
-
-    return `
-      <div class="case-file role-${c.raisedByRole}">
-        <div class="cf-head">
-          <h3 class="cf-title">${escapeHtml(c.title)}</h3>
-          <div class="stamp ${statusClass}">${c.status}</div>
-        </div>
-        <div class="cf-meta">${metaTags}</div>
-        <div class="cf-desc">${escapeHtml(c.description)}</div>
-        ${imgHtml}
-        <div class="cf-footer">
-          <div class="cf-time">Filed ${timeAgo(c.timestamp)}</div>
-          ${actionsHtml}
-        </div>
-      </div>`;
+  $('cards').innerHTML = list.map(c=>{
+    const actions = canModerate(c)
+      ? `<div class="actions">${['Pending','In Progress','Resolved'].map(s=>
+          `<button class="${s===c.status?'cur':''}" data-id="${c.id}" data-status="${s}">${s}</button>`).join('')}</div>` : '';
+    return `<div class="case ${c.role}">
+      <div class="head"><h3>${esc(c.title)}</h3><div class="stamp ${c.status.replace(' ','-')}">${c.status}</div></div>
+      <div class="meta"><span class="tag role">${ROLE[c.role]}</span><span class="tag">${esc(c.name)}</span>${c.studentId?`<span class="tag id">${esc(c.studentId)}</span>`:''}</div>
+      <div class="desc">${esc(c.description)}</div>
+      ${c.image?`<img class="cf-img" src="${c.image}" data-img="${c.id}" alt="Proof photo">`:''}
+      <div class="foot"><div class="time">Filed ${ago(c.time)}</div>${actions}</div>
+    </div>`;
   }).join('');
 }
 
-function escapeHtml(str){
-  const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
-}
-
-window.setStatus = function(id, status){
-  const c = complaints.find(x=>x.id===id);
-  if(c){ c.status = status; renderComplaints(); }
-};
-
-window.openImgModal = function(id){
-  const c = complaints.find(x=>x.id==id);
-  if(!c || !c.imageData) return;
-  document.getElementById('modalImg').src = c.imageData;
-  document.getElementById('imgModal').style.display = 'flex';
-};
-document.getElementById('closeModalBtn').addEventListener('click', ()=>{
-  document.getElementById('imgModal').style.display = 'none';
+$('cards').addEventListener('click', e=>{
+  const b = e.target.closest('button[data-status]');
+  if(b){
+    const c = complaints.find(x=>x.id === +b.dataset.id);
+    if(c && canModerate(c)){ c.status = b.dataset.status; store.set('sx_complaints', complaints); renderComplaints(); }
+    return;
+  }
+  const img = e.target.closest('[data-img]');
+  if(img){ $('modalImg').src = img.src; show('modal'); }
 });
-document.getElementById('imgModal').addEventListener('click', (e)=>{
-  if(e.target.id === 'imgModal') document.getElementById('imgModal').style.display = 'none';
-});
+$('modal').addEventListener('click', ()=>hide('modal'));
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') hide('modal'); });
+
+/* ============ helpers ============ */
+function show(id, msg){ const el=$(id); if(msg!==undefined) el.textContent=msg; el.classList.remove('hidden'); }
+function hide(id){ $(id).classList.add('hidden'); }
 </script>
 </body>
 </html>
